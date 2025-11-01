@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos de Microsoft Excel - CTP 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ctp-green': '#22c55e',
+                        'ctp-dark-green': '#16a34a',
+                        'ctp-black': '#1a1a1a',
+                        'ctp-gray': '#2a2a2a'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .section-hidden { display: none; }
+        .formula-example {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+        .dark .formula-example {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .excel-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+        }
+        .excel-table th, .excel-table td {
+            border: 1px solid #d1d5db;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .excel-table th {
+            background-color: #22c55e;
+            color: white;
+            font-weight: bold;
+        }
+        .dark .excel-table th, .dark .excel-table td {
+            border-color: #374151;
+        }
+        .dark .excel-table td {
+            background-color: #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-ctp-green shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="https://pfst.cf2.poecdn.net/base/image/073132be9dd19fd587e82d7890d7b1eabf1e61f930e84d8b2292a744b15bed09?w=408&h=104" alt="CTP Logo" class="h-12">
+                    <h1 class="text-2xl font-bold text-white">Fundamentos de Microsoft Excel</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-ctp-black shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-1 sm:space-x-4 py-3">
+                <button onclick="showSection('inicio')" class="nav-btn px-3 py-2 text-sm sm:text-base text-white hover:bg-ctp-green rounded transition-colors">Inicio</button>
+                <button onclick="showSection('fundamentos')" class="nav-btn px-3 py-2 text-sm sm:text-base text-white hover:bg-ctp-green rounded transition-colors">Fundamentos</button>
+                <button onclick="showSection('formulas')" class="nav-btn px-3 py-2 text-sm sm:text-base text-white hover:bg-ctp-green rounded transition-colors">Fórmulas</button>
+                <button onclick="showSection('herramientas')" class="nav-btn px-3 py-2 text-sm sm:text-base text-white hover:bg-ctp-green rounded transition-colors">Herramientas</button>
+                <button onclick="showSection('ejercicios')" class="nav-btn px-3 py-2 text-sm sm:text-base text-white hover:bg-ctp-green rounded transition-colors">Ejercicios</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Inicio Section -->
+        <section id="inicio" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Bienvenido al Curso de Microsoft Excel</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Objetivos del Curso</h3>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li class="flex items-start"><span class="text-ctp-green mr-2">•</span>Dominar las funciones básicas de Excel</li>
+                            <li class="flex items-start"><span class="text-ctp-green mr-2">•</span>Aprender fórmulas esenciales para análisis de datos</li>
+                            <li class="flex items-start"><span class="text-ctp-green mr-2">•</span>Utilizar herramientas avanzadas como tablas dinámicas</li>
+                            <li class="flex items-start"><span class="text-ctp-green mr-2">•</span>Crear gráficos dinámicos para visualización</li>
+                            <li class="flex items-start"><span class="text-ctp-green mr-2">•</span>Aplicar filtros y subtotales efectivamente</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Metodología</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Este curso combina teoría y práctica mediante ejemplos resueltos paso a paso. 
+                            Cada tema incluye casos reales que te permitirán aplicar inmediatamente lo aprendido.
+                        </p>
+                        <div class="bg-ctp-green bg-opacity-10 p-4 rounded-lg">
+                            <p class="text-ctp-dark-green font-semibold">Nota Importante:</p>
+                            <p class="text-gray-700 dark:text-gray-300 text-sm mt-1">
+                                Recomendamos tener Excel abierto mientras estudias para practicar cada ejemplo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fundamentos Section -->
+        <section id="fundamentos" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Fundamentos de Excel</h2>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">1. Interfaz de Excel</h3>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <ul class="space-y-2">
+                                <li><strong>Cinta de opciones:</strong> Contiene todas las herramientas organizadas por pestañas</li>
+                                <li><strong>Barra de fórmulas:</strong> Muestra y permite editar el contenido de la celda activa</li>
+                                <li><strong>Hojas de trabajo:</strong> Pestañas en la parte inferior para navegar entre hojas</li>
+                                <li><strong>Celdas:</strong> Intersección de filas y columnas (ejemplo: A1, B2, C3)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">2. Tipos de Datos</h3>
+                        <table class="excel-table w-full">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Ejemplo</th>
+                                    <th>Uso</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Número</td>
+                                    <td>123, 45.67</td>
+                                    <td>Cálculos matemáticos</td>
+                                </tr>
+                                <tr>
+                                    <td>Texto</td>
+                                    <td>"Juan Pérez"</td>
+                                    <td>Nombres, descripciones</td>
+                                </tr>
+                                <tr>
+                                    <td>Fecha</td>
+                                    <td>01/01/2025</td>
+                                    <td>Fechas y horarios</td>
+                                </tr>
+                                <tr>
+                                    <td>Fórmula</td>
+                                    <td>=A1+B1</td>
+                                    <td>Cálculos automáticos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">3. Referencias de Celdas</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-2">Relativa</h4>
+                                <p class="text-sm">A1 - Se ajusta al copiar</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-2">Absoluta</h4>
+                                <p class="text-sm">$A$1 - No cambia al copiar</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                                <h4 class="font-semibold text-ctp-green mb-2">Mixta</h4>
+                                <p class="text-sm">$A1 o A$1 - Parcialmente fija</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fórmulas Section -->
+        <section id="formulas" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Fórmulas y Funciones Básicas</h2>
+                
+                <div class="space-y-8">
+                    <!-- Ejemplo Práctico: Ventas -->
+                    <div class="formula-example p-6 rounded-lg border border-ctp-green">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Ejemplo Práctico: Análisis de Ventas</h3>
+                        <p class="mb-4">Vamos a analizar las ventas de una tienda usando las funciones básicas:</p>
+                        
+                        <table class="excel-table">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                    <th>D</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Producto</td>
+                                    <td>Ventas Enero</td>
+                                    <td>Ventas Febrero</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Laptops</td>
+                                    <td>850</td>
+                                    <td>920</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Tablets</td>
+                                    <td>650</td>
+                                    <td>780</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Móviles</td>
+                                    <td>1200</td>
+                                    <td>1150</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Accesorios</td>
+                                    <td>300</td>
+                                    <td>340</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Función SUMA -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-lg font-semibold mb-3 text-ctp-green">1. Función SUMA</h4>
+                        <div class="mb-4">
+                            <p class="mb-2"><strong>Sintaxis:</strong> =SUMA(rango)</p>
+                            <p class="mb-2"><strong>Ejemplo:</strong> Calcular total de ventas de enero</p>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                                <p><strong>En celda C6:</strong> =SUMA(C2:C5)</p>
+                                <p><strong>Resultado:</strong> 3000</p>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">
+                            <p><strong>Paso a paso:</strong></p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>Selecciona la celda C6</li>
+                                <li>Escribe =SUMA(C2:C5)</li>
+                                <li>Presiona Enter</li>
+                                <li>Excel suma todos los valores del rango</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Función PROMEDIO -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-lg font-semibold mb-3 text-ctp-green">2. Función PROMEDIO</h4>
+                        <div class="mb-4">
+                            <p class="mb-2"><strong>Sintaxis:</strong> =PROMEDIO(rango)</p>
+                            <p class="mb-2"><strong>Ejemplo:</strong> Calcular promedio de ventas de febrero</p>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                                <p><strong>En celda D6:</strong> =PROMEDIO(D2:D5)</p>
+                                <p><strong>Resultado:</strong> 797.5</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Función MAX -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-lg font-semibold mb-3 text-ctp-green">3. Función MAX</h4>
+                        <div class="mb-4">
+                            <p class="mb-2"><strong>Sintaxis:</strong> =MAX(rango)</p>
+                            <p class="mb-2"><strong>Ejemplo:</strong> Encontrar la venta más alta de enero</p>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                                <p><strong>En celda C7:</strong> =MAX(C2:C5)</p>
+                                <p><strong>Resultado:</strong> 1200 (Móviles)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Función MIN -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-lg font-semibold mb-3 text-ctp-green">4. Función MIN</h4>
+                        <div class="mb-4">
+                            <p class="mb-2"><strong>Sintaxis:</strong> =MIN(rango)</p>
+                            <p class="mb-2"><strong>Ejemplo:</strong> Encontrar la venta más baja de febrero</p>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                                <p><strong>En celda D7:</strong> =MIN(D2:D5)</p>
+                                <p><strong>Resultado:</strong> 340 (Accesorios)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Función CONTAR -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-lg font-semibold mb-3 text-ctp-green">5. Función CONTAR</h4>
+                        <div class="mb-4">
+                            <p class="mb-2"><strong>Sintaxis:</strong> =CONTAR(rango)</p>
+                            <p class="mb-2"><strong>Ejemplo:</strong> Contar productos con ventas registradas</p>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                                <p><strong>En celda C8:</strong> =CONTAR(C2:C5)</p>
+                                <p><strong>Resultado:</strong> 4 productos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resultado Final -->
+                    <div class="formula-example p-6 rounded-lg border border-ctp-green">
+                        <h4 class="text-lg font-semibold mb-3 text-ctp-dark-green">Tabla Final con Fórmulas</h4>
+                        <table class="excel-table">
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>C</th>
+                                    <th>D</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Producto</td><td>Ventas Enero</td><td>Ventas Febrero</td></tr>
+                                <tr><td>2</td><td>Laptops</td><td>850</td><td>920</td></tr>
+                                <tr><td>3</td><td>Tablets</td><td>650</td><td>780</td></tr>
+                                <tr><td>4</td><td>Móviles</td><td>1200</td><td>1150</td></tr>
+                                <tr><td>5</td><td>Accesorios</td><td>300</td><td>340</td></tr>
+                                <tr><td>6</td><td>TOTAL</td><td>3000</td><td>3190</td></tr>
+                                <tr><td>7</td><td>PROMEDIO</td><td>750</td><td>797.5</td></tr>
+                                <tr><td>8</td><td>MÁXIMO</td><td>1200</td><td>1150</td></tr>
+                                <tr><td>9</td><td>MÍNIMO</td><td>300</td><td>340</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Herramientas Section -->
+        <section id="herramientas" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Herramientas Avanzadas</h2>
+                
+                <div class="space-y-8">
+                    <!-- Filtros -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">1. Filtros</h3>
+                        <p class="mb-4">Los filtros permiten mostrar solo los datos que cumplen ciertos criterios.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Ejemplo: Filtrar ventas mayores a 800</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-sm">
+                                <li>Selecciona toda la tabla de datos (A1:D5)</li>
+                                <li>Ve a la pestaña "Datos" > "Filtro"</li>
+                                <li>Aparecerán flechas desplegables en los encabezados</li>
+                                <li>Haz clic en la flecha de "Ventas Enero"</li>
+                                <li>Selecciona "Filtros de número" > "Mayor que"</li>
+                                <li>Ingresa 800 y presiona OK</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                            <p><strong>Resultado:</strong> Solo se mostrarán Laptops (850) y Móviles (1200)</p>
+                        </div>
+                    </div>
+
+                    <!-- Subtotales -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">2. Subtotales</h3>
+                        <p class="mb-4">Los subtotales agrupan datos y calculan totales automáticamente.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Ejemplo: Subtotales por categoría</h4>
+                            <table class="excel-table mb-4">
+                                <thead>
+                                    <tr><th>Categoría</th><th>Producto</th><th>Ventas</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Electrónicos</td><td>Laptop</td><td>850</td></tr>
+                                    <tr><td>Electrónicos</td><td>Tablet</td><td>650</td></tr>
+                                    <tr><td>Accesorios</td><td>Funda</td><td>120</td></tr>
+                                    <tr><td>Accesorios</td><td>Cargador</td><td>80</td></tr>
+                                </tbody>
+                            </table>
+                            
+                            <ol class="list-decimal list-inside space-y-2 text-sm">
+                                <li>Ordena los datos por categoría</li>
+                                <li>Selecciona toda la tabla</li>
+                                <li>Ve a "Datos" > "Subtotal"</li>
+                                <li>Configura: Agrupar por "Categoría", Función "Suma", Agregar subtotal a "Ventas"</li>
+                                <li>Presiona OK</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Tablas Dinámicas -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">3. Tablas Dinámicas</h3>
+                        <p class="mb-4">Las tablas dinámicas resumen y analizan grandes cantidades de datos.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Ejemplo: Análisis de ventas por mes y producto</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-sm">
+                                <li>Selecciona los datos de origen</li>
+                                <li>Ve a "Insertar" > "Tabla dinámica"</li>
+                                <li>Elige crear en nueva hoja</li>
+                                <li>Arrastra "Producto" a Filas</li>
+                                <li>Arrastra "Mes" a Columnas</li>
+                                <li>Arrastra "Ventas" a Valores</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-3 rounded border-l-4 border-ctp-green">
+                            <p><strong>Ventajas:</strong> Fácil reorganización, filtrado dinámico, cálculos automáticos</p>
+                        </div>
+                    </div>
+
+                    <!-- Gráficos Dinámicos -->
+                    <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">4. Gráficos Dinámicos</h3>
+                        <p class="mb-4">Visualizan datos de tablas dinámicas y se actualizan automáticamente.</p>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Ejemplo: Crear gráfico de ventas</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-sm">
+                                <li>Selecciona la tabla dinámica creada anteriormente</li>
+                                <li>Ve a "Insertar" > "Gráfico dinámico"</li>
+                                <li>Elige tipo de gráfico (columnas, barras, circular, etc.)</li>
+                                <li>El gráfico se actualizará automáticamente con cambios en la tabla</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mt-4">
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <h5 class="font-semibold text-ctp-green mb-1">Gráfico de Columnas</h5>
+                                <p class="text-sm">Ideal para comparar valores</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <h5 class="font-semibold text-ctp-green mb-1">Gráfico Circular</h5>
+                                <p class="text-sm">Muestra proporciones del total</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <h5 class="font-semibold text-ctp-green mb-1">Gráfico de Líneas</h5>
+                                <p class="text-sm">Perfecto para tendencias temporales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Section -->
+        <section id="ejercicios" class="content-section section-hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-ctp-green mb-6">Ejercicios Prácticos</h2>
+                
+                <div class="space-y-8">
+                    <!-- Ejercicio 1 -->
+                    <div class="formula-example p-6 rounded-lg border border-ctp-green">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Ejercicio 1: Control de Inventario</h3>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Datos del Problema:</h4>
+                            <table class="excel-table">
+                                <thead>
+                                    <tr><th>Producto</th><th>Stock Inicial</th><th>Entradas</th><th>Salidas</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Producto A</td><td>100</td><td>50</td><td>30</td></tr>
+                                    <tr><td>Producto B</td><td>75</td><td>25</td><td>60</td></tr>
+                                    <tr><td>Producto C</td><td>200</td><td>80</td><td>120</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Solución Paso a Paso:</h4>
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li><strong>Stock Final:</strong> =B2+C2-D2 (Stock Inicial + Entradas - Salidas)</li>
+                                <li><strong>Total Stock Inicial:</strong> =SUMA(B2:B4)</li>
+                                <li><strong>Promedio de Entradas:</strong> =PROMEDIO(C2:C4)</li>
+                                <li><strong>Producto con mayor salida:</strong> =MAX(D2:D4)</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Resultado Final:</h4>
+                            <table class="excel-table">
+                                <thead>
+                                    <tr><th>Producto</th><th>Stock Inicial</th><th>Entradas</th><th>Salidas</th><th>Stock Final</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Producto A</td><td>100</td><td>50</td><td>30</td><td>120</td></tr>
+                                    <tr><td>Producto B</td><td>75</td><td>25</td><td>60</td><td>40</td></tr>
+                                    <tr><td>Producto C</td><td>200</td><td>80</td><td>120</td><td>160</td></tr>
+                                    <tr><td><strong>TOTALES</strong></td><td>375</td><td>155</td><td>210</td><td>320</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 2 -->
+                    <div class="formula-example p-6 rounded-lg border border-ctp-green">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Ejercicio 2: Análisis de Calificaciones</h3>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Datos del Estudiante:</h4>
+                            <table class="excel-table">
+                                <thead>
+                                    <tr><th>Materia</th><th>Examen 1</th><th>Examen 2</th><th>Examen 3</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Matemáticas</td><td>85</td><td>90</td><td>78</td></tr>
+                                    <tr><td>Física</td><td>72</td><td>85</td><td>88</td></tr>
+                                    <tr><td>Química</td><td>90</td><td>75</td><td>92</td></tr>
+                                    <tr><td>Historia</td><td>88</td><td>82</td><td>85</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Fórmulas a Aplicar:</h4>
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li><strong>Promedio por materia:</strong> =PROMEDIO(B2:D2)</li>
+                                <li><strong>Calificación más alta:</strong> =MAX(B2:D5)</li>
+                                <li><strong>Calificación más baja:</strong> =MIN(B2:D5)</li>
+                                <li><strong>Promedio general:</strong> =PROMEDIO(E2:E5)</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio 3 -->
+                    <div class="formula-example p-6 rounded-lg border border-ctp-green">
+                        <h3 class="text-xl font-semibold mb-4 text-ctp-dark-green">Ejercicio 3: Presupuesto Familiar</h3>
+                        
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-ctp-green mb-2">Ingresos y Gastos Mensuales:</h4>
+                            <table class="excel-table">
+                                <thead>
+                                    <tr><th>Concepto</th><th>Enero</th><th>Febrero</th><th>Marzo</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Salario</td><td>3000</td><td>3000</td><td>3200</td></tr>
+                                    <tr><td>Ingresos Extra</td><td>200</td><td>150</td><td>300</td></tr>
+                                    <tr><td>Alimentación</td><td>800</td><td>750</td><td>850</td></tr>
+                                    <tr><td>Transporte</td><td>200</td><td>220</td><td>180</td></tr>
+                                    <tr><td>Servicios</td><td>400</td><td>380</td><td>420</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Análisis Requerido:</h4>
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li><strong>Total ingresos por mes:</strong> =SUMA(B2:B3)</li>
+                                <li><strong>Total gastos por mes:</strong> =SUMA(B4:B6)</li>
+                                <li><strong>Balance mensual:</strong> =Total_Ingresos - Total_Gastos</li>
+                                <li><strong>Gasto promedio trimestral:</strong> =PROMEDIO de todos los gastos</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-ctp-black text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-ctp-green mb-2">INSTRUCTOR: GUNAR CASTRO IÑIGO - CTP 2025</h3>
+                    <p class="text-lg italic text-gray-300">"El conocimiento es poder, y Excel es la herramienta que lo convierte en acción"</p>
+                </div>
+                <div class="border-t border-gray-700 pt-4">
+                    <p class="text-sm text-gray-400">© 2025 Centro Tecnológico Privado - Todos los derechos reservados</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('section-hidden');
+            }
+            
+            // Update nav button styles
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-ctp-green');
+            });
+            
+            event.target.classList.add('bg-ctp-green');
+        }
+
+        // Set default section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('inicio');
+        });
+
+        // Add click events to nav buttons
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.classList.remove('bg-ctp-green');
+                });
+                // Add active class to clicked button
+                this.classList.add('bg-ctp-green');
+            });
+        });
+    </script>
+</body>
+</html>
